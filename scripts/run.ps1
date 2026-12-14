@@ -38,7 +38,7 @@ function Test-DotNet {
     $sdks = & dotnet --list-sdks 2>$null
     foreach ($sdk in $sdks) {
         $major = 0
-        if ([int]::TryParse(([string]$sdk).Split('.')[0], [ref]$major) -and $major -ge 8) { return $true }
+        if ([int]::TryParse(([string]$sdk).Split('.')[0], [ref]$major) -and $major -ge 10) { return $true }
     }
     return $false
 }
@@ -53,10 +53,10 @@ if (Test-DotNet) {
 }
 
 if (Get-Command dotnet -ErrorAction SilentlyContinue) {
-    Write-Host 'dotnet was found, but without the .NET 8 SDK (or newer): a runtime alone cannot build the demo.' -ForegroundColor Yellow
+    Write-Host 'dotnet was found, but without the .NET 10 SDK (or newer): a runtime alone cannot build the demo.' -ForegroundColor Yellow
 }
 Write-Host 'Nothing to run the demo with. Install one of these and run the script again:' -ForegroundColor Red
 Write-Host '  - Docker Desktop: https://docs.docker.com/desktop/setup/install/windows-install/  (it must be running)'
 Write-Host '  - Podman:         https://podman.io/docs/installation'
-Write-Host '  - .NET 8 SDK:     https://dotnet.microsoft.com/download/dotnet/8.0'
+Write-Host '  - .NET 10 SDK:    https://dotnet.microsoft.com/download/dotnet/10.0'
 exit 1

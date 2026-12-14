@@ -36,18 +36,18 @@ try_container() {
 try_container docker "" "--user $(id -u):$(id -g)" "$@"
 try_container podman ":Z" "" "$@"
 
-if command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -Eq '^([89]|[1-9][0-9])\.'; then
+if command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -Eq '^[1-9][0-9]\.'; then
   echo "Running with the .NET SDK."
   exec dotnet run -- "$@"
 fi
 
 if command -v dotnet >/dev/null 2>&1; then
-  echo "dotnet was found, but without the .NET 8 SDK (or newer): a runtime alone cannot build the demo." >&2
+  echo "dotnet was found, but without the .NET 10 SDK (or newer): a runtime alone cannot build the demo." >&2
 fi
 cat >&2 <<'MSG'
 Nothing to run the demo with. Install one of these and run the script again:
   - Docker:      https://docs.docker.com/get-docker/  (the Docker service must be running)
   - Podman:      https://podman.io/docs/installation
-  - .NET 8 SDK:  https://dotnet.microsoft.com/download/dotnet/8.0
+  - .NET 10 SDK: https://dotnet.microsoft.com/download/dotnet/10.0
 MSG
 exit 1
