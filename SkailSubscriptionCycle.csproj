@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <!-- runs on a newer .NET runtime when 8 is not installed -->
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- runs on a newer .NET runtime when 10 is not installed -->
     <RollForward>Major</RollForward>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -10,8 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Skail.Platform.Runtime" Version="2.3.0-rc.4" />
-    <PackageReference Include="Skail.Platform.Analyzer" Version="2.3.0-rc.4" PrivateAssets="all" />
+    <PackageReference Include="Skail.Platform.Runtime" Version="2.4.0" />
+    <PackageReference Include="Skail.Platform.Analyzer" Version="2.4.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

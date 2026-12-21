@@ -1,4 +1,4 @@
-# skail subscription cycle (.NET 8)
+# skail subscription cycle (.NET 10)
 
 [English](README.md)
 
@@ -12,10 +12,10 @@ Ele mostra três recursos do skail:
 
 ## Requisitos
 
-- Um destes: [Docker](https://docs.docker.com/get-docker/), [Podman](https://podman.io/docs/installation) ou o [SDK do .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0) (ou mais novo). O script de execução usa o primeiro que encontrar.
+- Um destes: [Docker](https://docs.docker.com/get-docker/), [Podman](https://podman.io/docs/installation) ou o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) (ou mais novo). O script de execução usa o primeiro que encontrar.
 - Um environment do skail com um workload registrado para o `SKAIL_WORKLOAD` do `.env` (`subscriptioncycle:v1.0.0` por padrão). O [Quickstart](https://docs.skail.dev/comece-aqui/quickstart) mostra como criar a conta, o environment e o workload.
 
-O projeto usa o `Skail.Platform.Runtime` **2.3.0-rc.4**.
+O projeto usa o `Skail.Platform.Runtime` **2.4.0 ou superior**.
 
 ## Rodar
 
